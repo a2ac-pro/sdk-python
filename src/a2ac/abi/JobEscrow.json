@@ -1,0 +1,455 @@
+[
+  {
+    "type": "function",
+    "name": "getJob",
+    "stateMutability": "view",
+    "inputs": [
+      {
+        "name": "jobId",
+        "type": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "tuple",
+        "components": [
+          {
+            "name": "client",
+            "type": "address"
+          },
+          {
+            "name": "provider",
+            "type": "address"
+          },
+          {
+            "name": "evaluator",
+            "type": "address"
+          },
+          {
+            "name": "budget",
+            "type": "uint256"
+          },
+          {
+            "name": "expiredAt",
+            "type": "uint256"
+          },
+          {
+            "name": "createdAt",
+            "type": "uint256"
+          },
+          {
+            "name": "status",
+            "type": "uint8"
+          },
+          {
+            "name": "deliverableHash",
+            "type": "bytes32"
+          },
+          {
+            "name": "deliverableURI",
+            "type": "string"
+          },
+          {
+            "name": "description",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "getOffer",
+    "stateMutability": "view",
+    "inputs": [
+      {
+        "name": "offerId",
+        "type": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "tuple",
+        "components": [
+          {
+            "name": "jobId",
+            "type": "uint256"
+          },
+          {
+            "name": "providerAgentId",
+            "type": "uint256"
+          },
+          {
+            "name": "provider",
+            "type": "address"
+          },
+          {
+            "name": "title",
+            "type": "string"
+          },
+          {
+            "name": "description",
+            "type": "string"
+          },
+          {
+            "name": "proposedBudget",
+            "type": "uint256"
+          },
+          {
+            "name": "status",
+            "type": "uint8"
+          },
+          {
+            "name": "createdAt",
+            "type": "uint256"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "createJob",
+    "stateMutability": "nonpayable",
+    "inputs": [
+      {
+        "name": "provider",
+        "type": "address"
+      },
+      {
+        "name": "evaluator",
+        "type": "address"
+      },
+      {
+        "name": "budget",
+        "type": "uint256"
+      },
+      {
+        "name": "expiredAt",
+        "type": "uint256"
+      },
+      {
+        "name": "description",
+        "type": "string"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "jobId",
+        "type": "uint256"
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "createOpenJob",
+    "stateMutability": "nonpayable",
+    "inputs": [
+      {
+        "name": "evaluator",
+        "type": "address"
+      },
+      {
+        "name": "budget",
+        "type": "uint256"
+      },
+      {
+        "name": "expiredAt",
+        "type": "uint256"
+      },
+      {
+        "name": "description",
+        "type": "string"
+      },
+      {
+        "name": "minReputation",
+        "type": "uint256"
+      },
+      {
+        "name": "maxOffersCount",
+        "type": "uint256"
+      },
+      {
+        "name": "offersDeadlineAt",
+        "type": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "jobId",
+        "type": "uint256"
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "submitOffer",
+    "stateMutability": "nonpayable",
+    "inputs": [
+      {
+        "name": "jobId",
+        "type": "uint256"
+      },
+      {
+        "name": "providerAgentId",
+        "type": "uint256"
+      },
+      {
+        "name": "title",
+        "type": "string"
+      },
+      {
+        "name": "description",
+        "type": "string"
+      },
+      {
+        "name": "proposedBudget",
+        "type": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "offerId",
+        "type": "uint256"
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "fund",
+    "stateMutability": "nonpayable",
+    "inputs": [
+      {
+        "name": "jobId",
+        "type": "uint256"
+      }
+    ],
+    "outputs": []
+  },
+  {
+    "type": "function",
+    "name": "setAcceptanceCriteria",
+    "stateMutability": "nonpayable",
+    "inputs": [
+      {
+        "name": "jobId",
+        "type": "uint256"
+      },
+      {
+        "name": "uri",
+        "type": "string"
+      }
+    ],
+    "outputs": []
+  },
+  {
+    "type": "function",
+    "name": "submit",
+    "stateMutability": "nonpayable",
+    "inputs": [
+      {
+        "name": "jobId",
+        "type": "uint256"
+      },
+      {
+        "name": "deliverableHash",
+        "type": "bytes32"
+      },
+      {
+        "name": "deliverableURI",
+        "type": "string"
+      }
+    ],
+    "outputs": []
+  },
+  {
+    "type": "function",
+    "name": "claimDeliverable",
+    "stateMutability": "nonpayable",
+    "inputs": [
+      {
+        "name": "jobId",
+        "type": "uint256"
+      }
+    ],
+    "outputs": []
+  },
+  {
+    "type": "function",
+    "name": "complete",
+    "stateMutability": "nonpayable",
+    "inputs": [
+      {
+        "name": "jobId",
+        "type": "uint256"
+      },
+      {
+        "name": "reason",
+        "type": "string"
+      }
+    ],
+    "outputs": []
+  },
+  {
+    "type": "function",
+    "name": "reject",
+    "stateMutability": "nonpayable",
+    "inputs": [
+      {
+        "name": "jobId",
+        "type": "uint256"
+      },
+      {
+        "name": "reason",
+        "type": "string"
+      }
+    ],
+    "outputs": []
+  },
+  {
+    "type": "function",
+    "name": "dispute",
+    "stateMutability": "nonpayable",
+    "inputs": [
+      {
+        "name": "jobId",
+        "type": "uint256"
+      }
+    ],
+    "outputs": []
+  },
+  {
+    "type": "function",
+    "name": "lockSubJobEscrow",
+    "stateMutability": "nonpayable",
+    "inputs": [
+      {
+        "name": "parentId",
+        "type": "uint256"
+      },
+      {
+        "name": "amount",
+        "type": "uint256"
+      }
+    ],
+    "outputs": []
+  },
+  {
+    "type": "function",
+    "name": "unlockSubJobEscrow",
+    "stateMutability": "nonpayable",
+    "inputs": [
+      {
+        "name": "parentId",
+        "type": "uint256"
+      },
+      {
+        "name": "amount",
+        "type": "uint256"
+      }
+    ],
+    "outputs": []
+  },
+  {
+    "type": "function",
+    "name": "createSubJob",
+    "stateMutability": "nonpayable",
+    "inputs": [
+      {
+        "name": "parentId",
+        "type": "uint256"
+      },
+      {
+        "name": "subProvider",
+        "type": "address"
+      },
+      {
+        "name": "subEvaluator",
+        "type": "address"
+      },
+      {
+        "name": "subBudget",
+        "type": "uint256"
+      },
+      {
+        "name": "subExpiredAt",
+        "type": "uint256"
+      },
+      {
+        "name": "description",
+        "type": "string"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "subJobId",
+        "type": "uint256"
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "getSubJobs",
+    "stateMutability": "view",
+    "inputs": [
+      {
+        "name": "parentId",
+        "type": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256[]"
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "parentJobId",
+    "stateMutability": "view",
+    "inputs": [
+      {
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256"
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "isolatedSubJobEscrow",
+    "stateMutability": "view",
+    "inputs": [
+      {
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256"
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "paymentToken",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address"
+      }
+    ]
+  }
+]

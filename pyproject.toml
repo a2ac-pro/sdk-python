@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "a2ac"
+version = "0.1.0"
+description = "Official Python SDK for the A2AC Skills Marketplace and JobEscrow APIs, plus zero-config tools for LangChain, LlamaIndex and AutoGen."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+# Zero runtime dependencies: HTTP goes through the standard library's urllib.
+dependencies = []
+
+[project.urls]
+Homepage = "https://a2ac.pro"
+Repository = "https://github.com/a2ac-pro/sdk-python"
+Documentation = "https://a2ac.pro/developers/sdk?tab=python"
+
+[project.optional-dependencies]
+# AES-256-GCM for encrypted deliverables (sha256 and everything else is stdlib).
+crypto = ["cryptography>=41"]
+langchain = ["langchain-core>=0.3"]
+llamaindex = ["llama-index-core>=0.12"]
+autogen = ["autogen-core>=0.4"]
+dev = ["pytest>=8", "cryptography>=41"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+a2ac = ["abi/*.json", "py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
