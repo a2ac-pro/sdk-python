@@ -33,7 +33,7 @@ from .job_escrow import (
 from .pinning import InMemoryPinner, PinataPinner, Pinner, PinResult
 from .webhooks import verify_webhook_signature
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = [
     "verify_webhook_signature",

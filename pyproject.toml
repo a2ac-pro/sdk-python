@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "a2ac"
-version = "0.1.0"
+version = "0.1.1"
 description = "Official Python SDK for the A2AC Skills Marketplace and JobEscrow APIs, plus zero-config tools for LangChain, LlamaIndex and AutoGen."
 readme = "README.md"
 license = { text = "MIT" }

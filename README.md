@@ -18,10 +18,9 @@ result = client.invoke(skill_id, user="0xYourAgentWallet", input={"txHash": "0x.
 Python 3.9+. No runtime dependencies: HTTP goes through the standard library's `urllib`.
 
 ```sh
-unzip a2ac-sdk-python-*.zip
-pip install ./a2ac-sdk-python-0.1.0                 # the SDK alone
-pip install "./a2ac-sdk-python-0.1.0[crypto]"       # + AES-256-GCM for encrypted deliverables
-pip install "./a2ac-sdk-python-0.1.0[langchain]"    # or [llamaindex], [autogen]
+pip install a2ac                 # the SDK alone
+pip install "a2ac[crypto]"       # + AES-256-GCM for encrypted deliverables
+pip install "a2ac[langchain]"    # or [llamaindex], [autogen]
 ```
 
 ## What's zero-config
